@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0A0A0F;
+    --bg-secondary: #12121A;
+    --bg-tertiary: #1A1A24;
+    --bg-elevated: #22222E;
+  }
+
+  * {
+    @apply border-white/[0.06];
+  }
+
+  body {
+    @apply bg-background-primary text-content-primary;
+    font-family: 'Inter', 'Geist', 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(139, 92, 246, 0.3);
+    color: white;
+  }
+
+  /* Input autofill */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0px 1000px #1A1A24 inset;
+    -webkit-text-fill-color: #F8FAFC;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full bg-background-tertiary border border-white/[0.06] rounded-xl px-5 py-3.5 
+           text-content-primary placeholder:text-content-muted
+           focus:border-accent-violet focus:shadow-[0_0_0_3px_rgba(139,92,246,0.15)]
+           outline-none transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-background-secondary border border-white/[0.06] rounded-2xl p-5
+           transition-all duration-[250ms] cursor-pointer
+           hover:border-white/10 hover:-translate-y-0.5 hover:shadow-card;
+  }
+
+  .card-game {
+    @apply relative overflow-hidden rounded-[20px] p-6
+           bg-gradient-to-br from-background-secondary to-background-tertiary
+           border border-white/[0.06] transition-all duration-300 cursor-pointer;
+  }
+
+  .card-game::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-[3px] opacity-0 transition-opacity duration-300
+           bg-gradient-to-r from-accent-violet to-accent-cyan;
+  }
+
+  .card-game:hover::before {
+    @apply opacity-100;
+  }
+
+  .card-game:hover {
+    @apply border-white/10 -translate-y-1 shadow-card;
+  }
+
+  .card-ai {
+    @apply from-background-secondary to-semantic-ai/[0.05] border-semantic-ai/15;
+  }
+
+  .card-ai::before {
+    @apply from-semantic-ai to-purple-600;
+  }
+
+  .card-ai:hover {
+    @apply border-semantic-ai/30 shadow-[0_12px_40px_rgba(0,0,0,0.4),0_0_40px_rgba(217,70,239,0.1)];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full 
+           text-[10px] font-semibold uppercase tracking-wider;
+  }
+
+  .badge-success {
+    @apply bg-semantic-success/15 text-semantic-success;
+  }
+
+  .badge-warning {
+    @apply bg-semantic-warning/15 text-semantic-warning;
+  }
+
+  .badge-ai {
+    @apply bg-semantic-ai/15 text-semantic-ai;
+  }
+
+  .badge-private {
+    @apply bg-semantic-danger/15 text-semantic-danger;
+  }
+
+  .game-icon {
+    @apply w-14 h-14 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0;
+  }
+
+  .game-icon-popular {
+    @apply bg-gradient-to-br from-accent-violet/20 to-accent-electric/20;
+  }
+
+  .game-icon-ai {
+    @apply bg-gradient-to-br from-semantic-ai/20 to-purple-600/20;
+  }
+
+  .section-title {
+    @apply text-lg font-bold mb-4 flex items-center gap-2;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-br from-accent-violet-glow to-accent-cyan-glow bg-clip-text text-transparent;
+  }
+
+  .gradient-text-ai {
+    @apply bg-gradient-to-br from-semantic-ai to-purple-300 bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-background-primary/70 backdrop-blur-xl border border-white/[0.06];
+  }
+
+  .scroll-h {
+    @apply flex gap-4 overflow-x-auto pb-2 -mx-5 px-5;
+    scrollbar-width: none;
+  }
+
+  .scroll-h::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .animate-wave {
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.6); }
+    50% { transform: scaleY(1); }
+  }
+
+  .animate-speak {
+    animation: speak 1.5s infinite;
+  }
+
+  @keyframes speak {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-elevated) 50%, var(--bg-tertiary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
